@@ -34,3 +34,5 @@
 ## jumpJustPressed
 
 `InputManager.tick()` を毎フレーム冒頭で呼ぶ。前フレームの `jump` 状態との差分から `jumpJustPressed` を算出。物理側はこれを見て「ボタンを押し始めた瞬間にだけジャンプ開始」を判定する (押しっぱなしで連続ジャンプしないため)。
+
+立ち上がり判定そのものは純粋関数 `computeJustPressed(current, prev)` (`src/game/input.ts` から export) に切り出してあり、`src/game/input.test.ts` に真理値表のテストがある。`backJustPressed` も同じ関数を使う。

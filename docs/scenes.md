@@ -29,6 +29,7 @@
 - `world` Container に地形 Sprite + playerGfx を追加
 - カメラはプレイヤーを画面中央に保つように `world.y = -cameraY`、`cameraY = clamp(player.y - STAGE_HEIGHT/2, 0, WORLD_HEIGHT - STAGE_HEIGHT)`
 - 自動下スクロール: `player.position.y += ENDROLL.scrollSpeed * dt` (= 30 px/s)。ただしプラットフォームに着地しているときは衝突解決で押し戻されるので、止まっていれば実効速度はゼロ
+- 上記の計算 (自動下スクロール / リスポーン / 左右クランプ / カメラ追従) は `src/game/endroll.ts` の純粋関数 (`applyAutoScroll` / `computeRespawn` / `clampPlayerX` / `computeCameraY`) に切り出してあり、`src/game/endroll.test.ts` に境界値テストがある
 
 ### クレジットの差し替え方
 
