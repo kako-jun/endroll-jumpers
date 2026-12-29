@@ -20,6 +20,13 @@ export interface InputState {
   backJustPressed: boolean
 }
 
+/**
+ * 「今フレームで押し始められた」かの純粋関数 (tick() の立ち上がり判定)。
+ * 現在押されていて、前フレームでは押されていないときだけ true。
+ */
+export const computeJustPressed = (current: boolean, prev: boolean): boolean =>
+  current && !prev
+
 export class InputManager {
   state: InputState = {
     left: false,
@@ -157,9 +164,15 @@ export class InputManager {
 
   /** フレーム頭で呼ぶ。jumpJustPressed / backJustPressed の計算 */
   tick(): void {
-    this.state.jumpJustPressed = this.state.jump && !this.prevJump
+    this.state.jumpJustPressed = computeJustPressed(
+      this.state.jump,
+      this.prevJump
+    )
     this.prevJump = this.state.jump
-    this.state.backJustPressed = this.state.back && !this.prevBack
+    this.state.backJustPressed = computeJustPressed(
+      this.state.back,
+      this.prevBack
+    )
     this.prevBack = this.state.back
   }
 

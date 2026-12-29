@@ -20,6 +20,7 @@ PixiJS v8 + TypeScript + Vite。React や Phaser には依存しない。
 | [`src/game/types.ts`](../src/game/types.ts)                               | GameState / PlayerState / CameraState 型 + createInitialState             |
 | [`src/game/input.ts`](../src/game/input.ts)                               | InputManager (キーボード + タッチ overlay)。[input.md](input.md)          |
 | [`src/game/physics.ts`](../src/game/physics.ts)                           | stepPlayerPhysics + integratePosition (純関数)。[physics.md](physics.md)  |
+| [`src/game/endroll.ts`](../src/game/endroll.ts)                           | Endroll 用の純関数 (自動下スクロール / リスポーン / 左右クランプ / カメラ追従) |
 | [`src/game/terrain.ts`](../src/game/terrain.ts)                           | detectTerrain: ImageData → `CollisionRect[]`。[terrain.md](terrain.md)    |
 | [`src/game/collision.ts`](../src/game/collision.ts)                       | resolveCollisions: AABB (X→Y 分離)。[collision.md](collision.md)          |
 | [`src/game/scenes/MenuScene.ts`](../src/game/scenes/MenuScene.ts)         | モード選択。[scenes.md](scenes.md)                                        |

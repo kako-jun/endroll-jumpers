@@ -7,9 +7,15 @@
 import { Container, Graphics, Sprite, Text, Texture } from 'pixi.js'
 import { Scene } from '../Scene'
 import { App } from '../App'
-import { ENDROLL, PLAYER, STAGE_HEIGHT, STAGE_WIDTH } from '../constants'
+import { ENDROLL, PLAYER, STAGE_WIDTH } from '../constants'
 import { createInitialPlayerState, type PlayerState } from '../types'
 import { stepPlayerPhysics, integratePosition } from '../physics'
+import {
+  applyAutoScroll,
+  clampPlayerX,
+  computeCameraY,
+  computeRespawn,
+} from '../endroll'
 import { resolveCollisions } from '../collision'
 import { detectTerrain, type CollisionRect } from '../terrain'
 
@@ -130,7 +136,7 @@ export class EndrollScene extends Scene {
     )
 
     // エンドロール感を出すため、自動下スクロール分を player.y にも加える
-    this.player.position.y += (ENDROLL.scrollSpeed * deltaMs) / 1000
+    this.player.position.y = applyAutoScroll(this.player.position.y, deltaMs)
 
     const { nextX, nextY } = integratePosition(this.player, deltaMs)
     const result = resolveCollisions(this.player, nextX, nextY, this.rects)
@@ -140,28 +146,19 @@ export class EndrollScene extends Scene {
     this.player.isOnGround = result.isOnGround
 
     // 画面外フェイルセーフ
-    if (this.player.position.y > WORLD_HEIGHT + 100) {
-      this.player.position.x = STAGE_WIDTH / 2
-      this.player.position.y = 60
-      this.player.velocity.x = 0
-      this.player.velocity.y = 0
+    const respawn = computeRespawn(this.player.position.y, WORLD_HEIGHT)
+    if (respawn) {
+      this.player.position.x = respawn.x
+      this.player.position.y = respawn.y
+      this.player.velocity.x = respawn.velocityX
+      this.player.velocity.y = respawn.velocityY
     }
-    const minX = PLAYER.width / 2
-    const maxX = STAGE_WIDTH - PLAYER.width / 2
-    if (this.player.position.x < minX) {
-      this.player.position.x = minX
-      this.player.velocity.x = 0
-    } else if (this.player.position.x > maxX) {
-      this.player.position.x = maxX
-      this.player.velocity.x = 0
-    }
+    const clamped = clampPlayerX(this.player.position.x, this.player.velocity.x)
+    this.player.position.x = clamped.x
+    this.player.velocity.x = clamped.velocityX
 
     // カメラ: プレイヤーを画面中央に追従 (上限/下限でクランプ)
-    const targetCamY = this.player.position.y - STAGE_HEIGHT / 2
-    this.cameraY = Math.max(
-      0,
-      Math.min(WORLD_HEIGHT - STAGE_HEIGHT, targetCamY)
-    )
+    this.cameraY = computeCameraY(this.player.position.y, WORLD_HEIGHT)
     this.world.y = -this.cameraY
 
     this.playerGfx.x = this.player.position.x
