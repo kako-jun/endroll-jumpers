@@ -1,5 +1,10 @@
 # Endroll Jumpers
 
+<p>
+  <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-c6f885db&format=image&theme=github" alt="Visitors" align="middle"></a>
+  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-c6f885db&format=image" alt="Welcome" align="middle"></a>
+</p>
+
 画像から地形を自動認識するプラットフォームアクションゲーム。黒背景に白い線で描かれた地形を飛び移る。
 
 物理はマリオ 3 の Mesen2 + Lua 実機計測値をベースに、短押し / 長押しジャンプの高度比 (21px : 71px) や慣性反転 (30F でフル反転するスキッド) を再現。
